@@ -1,0 +1,35 @@
+---
+const { Content } = Astro.props;
+---
+
+<section class="relative py-20 sm:py-28 lg:py-36 bg-zinc-900/40 backdrop-blur-sm border-b border-zinc-800">
+  {/* Декоративная линия сверху */}
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-1 rounded-full bg-gradient-to-r from-fuchsia-500 to-purple-600"></div>
+
+  <div class="container px-4 sm:px-6 lg:px-8">
+    <div
+      class="
+        prose prose-invert mx-auto
+        prose-zinc
+        prose-headings:font-heading
+        prose-headings:font-black
+        prose-headings:leading-tight
+        max-w-3xl
+      "
+      style="
+        --tw-prose-headings: theme('colors.white');
+        --tw-prose-body: theme('colors.zinc.300');
+      "
+    >
+      <style>
+        h2, h3 {{
+          font-size: clamp(1.5rem, 2vw + 1rem, 3rem);
+        }}
+        p {{
+          font-size: clamp(1rem, 0.8vw + 0.9rem, 1.25rem);
+        }}
+      </style>
+      <Content />
+    </div>
+  </div>
+</section>

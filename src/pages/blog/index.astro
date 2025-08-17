@@ -1,0 +1,46 @@
+---
+import DefaultLayout from "../../layouts/Default.astro";
+import { BlogHeroSection } from "../../sections/BlogHeroSection";
+import { BlogPostsSection } from "../../sections/BlogPostsSection";
+import { getCollection } from "astro:content";
+
+import type { CollectionEntry } from "astro:content";
+import { CallToAction } from "../../sections/CallToAction";
+
+interface Post {
+  slug: string;
+  data: {
+    category: string;
+    title: string;
+    description: string;
+    author?: string;
+    tags?: string[];
+  };
+}
+
+const rawPosts = await getCollection("blog");
+
+const posts: Post[] = rawPosts
+  .sort(
+    (a: CollectionEntry<"blog">, b: CollectionEntry<"blog">) =>
+      b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+  )
+  .map((p: CollectionEntry<"blog">) => ({
+    slug: p.slug,
+    data: {
+      category: p.data.category,
+      title: p.data.title,
+      description: p.data.description,
+      author: p.data.author?.name, 
+    }
+  }));
+---
+
+<DefaultLayout 
+  title="Блог Ainala - советы, новости и статьи об IT и AI"
+  description="Блог Ainala - полезные статьи о веб-разработке, AI-технологиях, автоматизации и создании сайтов. Узнайте тренды и лайфхаки из первых рук."
+>
+  <BlogHeroSection client:load />
+  <BlogPostsSection posts={posts} client:load />
+  <CallToAction />
+</DefaultLayout>

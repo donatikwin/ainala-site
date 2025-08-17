@@ -1,0 +1,31 @@
+---
+import DefaultLayout from "../layouts/Default.astro";
+import { HeroSection } from "../sections/Hero.tsx";
+import { FeaturesCardsSection } from "../sections/FeaturesCards.tsx";
+import { CoreServices } from "../sections/CoreServices.tsx";
+import { LatestPosts } from "../sections/LatestPosts.tsx";
+import { Testimonials } from "../sections/Testimonials";
+import { CallToAction } from "../sections/CallToAction";
+
+import type { CollectionEntry } from "astro:content";
+import { getCollection } from "astro:content";
+
+
+const posts = await getCollection('blog');
+
+const latestPosts = posts
+  .sort((a: CollectionEntry<'blog'>, b: CollectionEntry<'blog'>) => {
+    if (a.data.pubDate.valueOf() === b.data.pubDate.valueOf()) return 0;
+    return a.data.pubDate.valueOf() > b.data.pubDate.valueOf() ? -1 : 1;
+  })
+  .slice(0, 4);
+---
+
+<DefaultLayout>
+  <HeroSection client:load/>
+  <FeaturesCardsSection client:load/>
+  <CoreServices client:load/>
+  <LatestPosts latestPosts={latestPosts} client:load/>
+  <Testimonials client:load/>
+  <CallToAction client:load/>
+</DefaultLayout>

@@ -1,0 +1,28 @@
+---
+import DefaultLayout from '../../layouts/Default.astro';
+import BlogHeader from '../../components/Blog/BlogHeader.astro';
+import BlogAuthorCard from '../../components/Blog/BlogAuthorCard.astro';
+import BlogContent from '../../components/Blog/BlogContent.astro';
+import { type CollectionEntry, getCollection } from 'astro:content';
+import { CallToAction } from '../../sections/CallToAction';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post: CollectionEntry<'blog'>) => ({
+    params: { slug: post.slug },
+    props: post,
+  }));
+}
+
+type Props = CollectionEntry<'blog'>;
+const post: Props = Astro.props;
+const { data: { category, title, description, author: { name, title: authorTitle } } } = post;
+const { Content } = await post.render();
+---
+
+<DefaultLayout title={`${title} | Ainala Studio`} description={description}>
+  <BlogHeader category={category} title={title} description={description} />
+  <BlogAuthorCard name={name} authorTitle={authorTitle} />
+  <BlogContent Content={Content} />
+  <CallToAction />
+</DefaultLayout>
