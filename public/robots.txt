@@ -1,0 +1,13 @@
+
+User-agent: *
+Allow: /
+
+# карта сайта
+Sitemap: https://ainalabs.site/sitemap-index.xml
+
+# Блокировка
+Disallow: /node_modules/
+Disallow: /dist/
+Disallow: /admin/
+Disallow: /drafts/
+Disallow: /private/

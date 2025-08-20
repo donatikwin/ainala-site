@@ -1,4 +1,5 @@
 ---
+
 import DefaultLayout from '../../layouts/Default.astro';
 import BlogHeader from '../../components/Blog/BlogHeader.astro';
 import BlogAuthorCard from '../../components/Blog/BlogAuthorCard.astro';
@@ -20,7 +21,11 @@ const { data: { category, title, description, author: { name, title: authorTitle
 const { Content } = await post.render();
 ---
 
-<DefaultLayout title={`${title} | Ainala Studio`} description={description}>
+<DefaultLayout 
+  title={`${title} | Ainala Studio`} 
+  description={description}
+  canonical={`https://ainalabs.site/blog/${post.slug}`}
+>
   <BlogHeader category={category} title={title} description={description} />
   <BlogAuthorCard name={name} authorTitle={authorTitle} />
   <BlogContent Content={Content} />

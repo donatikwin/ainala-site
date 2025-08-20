@@ -2,21 +2,34 @@
 export interface LayoutProps {
   title?: string;
   description?: string;
+  canonical?: string;
 }
+
+const site = "https://ainalabs.site"; 
+const { pathname } = Astro.url; 
 
 const {
   title = "Ainala — Автоматизация, сайты, чат-боты, ИИ",
   description = "Ainala — автоматизация бизнеса, чат-боты, сайты и AI-решения. Мы создаём инструменты, которые помогают компаниям расти.",
+  canonical,
 } = Astro.props as LayoutProps;
+
+const url = canonical ?? site + pathname;
+
+
+
+// Импорт 
 
 import { Footer } from "../sections/Footer";
 import { HeaderSection } from "../sections/Header";
 import "../styles/global.css";
+
 ---
 
 <!doctype html>
 <html lang="ru">
   <head>
+    <meta property="og:locale" content="ru_RU" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
@@ -40,6 +53,9 @@ import "../styles/global.css";
     <meta name="description" content={description} />
     <meta name="keywords" content="автоматизация бизнеса, чат-боты, создание сайтов, AI, ИИ, разработка ПО, Ainala" />
     <meta name="author" content="Ainala Studio" />
+
+    <!-- Canonical -->
+    <link rel="canonical" href={url} />
 
     <!-- Open Graph -->
     <meta property="og:title" content={title} />
